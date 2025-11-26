@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Helvetica, sans-serif; }
+        h1 { color: #1a237e; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { background-color: #e8eaf6; padding: 10px; border-bottom: 2px solid #1a237e; }
+        td { padding: 8px; border-bottom: 1px solid #ddd; text-align: center; }
+        .left { text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Reporte Académico de Calificaciones</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                <th class="left">Estudiante</th>
+                <th class="left">Materia</th>
+                <th>Parcial 1</th>
+                <th>Parcial 2</th>
+                <th>Promedio Final</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for nota in notas %}
+            <tr>
+                <td class="left">{{ nota.estudiante }}</td>
+                <td class="left">{{ nota.materia.nombre }}</td>
+                <td>{{ nota.nota_1 }}</td>
+                <td>{{ nota.nota_2 }}</td>
+                <td>
+                    <strong>{{ nota.promedio }}</strong>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GesInfra Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .card-hover:hover { transform: translateY(-5px); transition: 0.3s; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-primary mb-4 shadow">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">🏫 Sistema de Gestión Institucional</span>
+            <a href="/admin" class="btn btn-light btn-sm fw-bold">⚙️ Ir al Panel Admin</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="card mb-4 shadow border-0">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">🎓 Gestión Académica</h4>
+                <a href="{% url 'pdf_notas' %}" class="btn btn-outline-light btn-sm" target="_blank">📄 Descargar Reporte Notas</a>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-white">
+                            <h2 class="text-primary">{{ total_estudiantes }}</h2>
+                            <p class="text-muted">Estudiantes Matriculados</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-white">
+                            <h2 class="text-success">{{ total_profes }}</h2>
+                            <p class="text-muted">Profesores Activos</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-white">
+                            <h2 class="text-info">{{ total_cursos }}</h2>
+                            <p class="text-muted">Cursos Abiertos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card shadow border-0 h-100 card-hover">
+                    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">💻 Inventario IT</h5>
+                        <a href="{% url 'pdf_mant' %}" class="btn btn-sm btn-light text-success fw-bold" target="_blank">📄 PDF Mantenimientos</a>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="text-muted">Últimos Equipos Registrados:</h6>
+                        <ul class="list-group list-group-flush">
+                            {% for equipo in equipos_recientes %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ equipo.nombre }}
+                                    {% if equipo.estado == 'OP' %}
+                                        <span class="badge bg-success">Operativo</span>
+                                    {% elif equipo.estado == 'MANT' %}
+                                        <span class="badge bg-warning text-dark">Mantenimiento</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Baja</span>
+                                    {% endif %}
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item text-muted">No hay equipos aún.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow border-0 h-100 card-hover">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">♿ Auditoría de Accesibilidad</h5>
+                    </div>
+                    <div class="card-body text-center d-flex flex-column justify-content-center">
+                        {% if auditoria %}
+                            <h1 class="display-1 fw-bold text-primary">{{ auditoria.calcular_porcentaje }}%</h1>
+                            <p class="lead">Nivel de Cumplimiento Normativo</p>
+                            <small class="text-muted">Última evaluación: {{ auditoria.fecha|date:"d M Y" }}</small>
+                        {% else %}
+                            <div class="alert alert-warning">
+                                No se ha realizado ninguna auditoría de accesibilidad.
+                                <br>Ve al Admin para crear una.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <br><br>
+</body>
+</html>
